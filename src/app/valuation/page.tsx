@@ -75,6 +75,8 @@ const fmt = (n: number) => Math.round(n).toLocaleString("en-ZA");
 const rand = (n: number) => `R${fmt(n)}`;
 /** Areas keep decimal precision — a hectare figure is a measurement, not a count. */
 const fmtHa = (n: number) => n.toLocaleString("en-ZA", { maximumFractionDigits: 2 });
+const fmtQuantity = (n: number, per: "unit" | "m2" | "room" | "bed" | "learner") =>
+  n.toLocaleString("en-ZA", { maximumFractionDigits: per === "m2" ? 2 : 0 });
 
 const HA_TO_M2 = 10_000;
 const PCT_EPSILON = 0.5;
@@ -1619,9 +1621,9 @@ function Report({
               <thead>
                 <tr className="border-b border-navy/10 text-left text-[10px] uppercase tracking-wide text-navy/40">
                   <th className="py-2 font-medium">Land use</th>
-                  <th className="py-2 text-right font-medium">Charged on</th>
-                  <th className="py-2 text-right font-medium">Rate</th>
-                  <th className="py-2 text-right font-medium">Charge</th>
+                  <th className="py-2 text-right font-medium">New</th>
+                  <th className="py-2 text-right font-medium">Existing</th>
+                  <th className="py-2 text-right font-medium">Change</th>
                 </tr>
               </thead>
               <tbody>
@@ -1631,11 +1633,13 @@ function Report({
                       <span className="font-medium text-navy">{l.code}</span>
                       <span className="ml-1.5 text-navy/50">{l.label}</span>
                     </td>
-                    <td className="py-2 text-right tabular-nums">{fmt(l.additionalDemand)}</td>
-                    <td className="py-2 text-right tabular-nums text-navy/60">
-                      {rand(l.ratePerUnit)}
+                    <td className="py-2 text-right tabular-nums">{fmtQuantity(l.newRight, l.per)}</td>
+                    <td className="py-2 text-right tabular-nums text-navy/50">
+                      {l.existingRight ? fmtQuantity(l.existingRight, l.per) : "—"}
                     </td>
-                    <td className="py-2 text-right tabular-nums">{rand(l.charge)}</td>
+                    <td className="py-2 text-right tabular-nums">
+                      {fmtQuantity(l.change, l.per)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -1646,7 +1650,7 @@ function Report({
                 </tr>
                 {dc.linkServices > 0 && (
                   <tr>
-                    <td colSpan={3} className="py-1.5 text-right">Link services</td>
+                    <td colSpan={3} className="py-1.5 text-right">Link services (R, excl VAT)</td>
                     <td className="py-1.5 text-right tabular-nums">{rand(dc.linkServices)}</td>
                   </tr>
                 )}
@@ -1661,13 +1665,34 @@ function Report({
               </tfoot>
             </table>
             <ServiceTable services={dc.services} />
-            <p className="mt-2 text-[11px] leading-relaxed text-navy/45">
-              Charged on the increase in demand — existing rights are credited. Rates are the{" "}
-              {dc.rateYear} figures{dc.projectedRates ? ", projected" : ""} and
-              escalate every 1 July.
-              {dc.linkServices === 0 &&
-                " Link services are not included; the City does not derive them."}
-            </p>
+            {dc.pt2Saving !== undefined && dc.pt2Saving > 0 && (
+              <p className="mt-3 text-[11px] text-navy/60">
+                PT2 saving: {rand(dc.pt2Saving)} against the standard roads calculation.
+              </p>
+            )}
+            {dc.comparison && (
+              <div className="mt-4">
+                <h3 className="text-xs font-medium text-navy">
+                  The same {dc.lines
+                    .filter((line) => /^(A1|A2|A3|A4|A5|A6|A7|A8|A9|A10|A11|A12|A15)$/.test(line.code))
+                    .reduce((sum, line) => sum + line.newRight, 0)
+                    .toLocaleString("en-ZA", { maximumFractionDigits: 2 })} units, by typology
+                </h3>
+                <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
+                  {dc.comparison.rows.map((row) => (
+                    <div key={row.code} className="flex justify-between border-b border-navy/5 py-1">
+                      <span>{row.code} — {row.label}</span>
+                      <span className="tabular-nums">{rand(row.total)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <ul className="mt-3 space-y-1 text-[11px] leading-relaxed text-navy/45">
+              {dc.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
           </>
         )}
 

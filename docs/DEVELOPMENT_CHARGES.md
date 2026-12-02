@@ -9,16 +9,26 @@ than the spreadsheet looks — six services, one demand factor per land use per 
 per service per financial year. No hidden black box.
 
 > **Correction, 2 December 2026.** The unit costs and totals in sections 2 and 3 are the workbook's
-> June 2014 BASE figures, not 2025/26 rates.  Current-year charges are those figures times the year's
-> factor (2025/26: 1.912; 2026/27: 2.022).  PT2 reduces the roads component by 5%; the second roads
-> rate in the escalation table is not the PT2 rate.  `src/lib/server/dc-engine.ts` is correct.
+> June 2014 base figures, not 2025/26 rates. Current-year charges multiply those figures by the
+> year's factor (2025/26: 1.912; 2026/27: 2.022). Roads has two unit-cost rates: residential A1 to
+> A16 and non-residential B1 to E6. PT2 is a separate 5% reduction to both roads trips and the roads
+> amount, not a third roads rate. Existing rights are netted across all land uses per service.
+> The two roads rates are residential (A1 to A16) and non-residential (B1 to E6), not PT2 rates.
+> Existing rights are netted across all land uses per service. Exemptions are: B2 for 3 rooms,
+> C1 and C2 for 50 m², and E1 for 34 learners, all only under the City's stated conditions.
+> B3 has no exemption threshold. Duplicate codes are summed before one-dwelling and exemption
+> calculations. The implementation is tested against the City's spreadsheet with `npm run test:dc`.
 
 ## 1. The formula
 
 ```
-Additional Demand (per service) = max(0, New Right demand − Existing Right demand)
+Net demand (per non-roads service) =
+  max(0, sum over all land uses of (New Right − Existing Right) × unit demand)
 
 DC (per service) = Additional Demand × Unit Cost (for the applicable financial year)
+
+Roads demand = max(0, sum over all land uses of signed trips)
+Roads amount = max(0, sum over all land uses of signed trips × that line's roads rate)
 
 Total bulk services DC = Σ over the six services
 Total DC payable      = Total bulk services DC + Link services component + VAT
@@ -32,8 +42,8 @@ Three things fall out of that which matter commercially:
 - **Link services are entered separately** — these are the site-specific connector works, distinct
   from the bulk contribution, and the calculator does not derive them.
 - Unit costs escalate **annually on 1 July** by the **CPAF** (the City's adjustment factor), and
-  the charge is based on the rate applicable when the application is made — so the financial year
-  is an input, not a constant.
+  the charge uses the unit costs in force when payment is due — so the financial year is an input,
+  not a constant.
 
 ## 2. The six services
 
@@ -46,12 +56,9 @@ Three things fall out of that which matter commercially:
 | Water | kl/day (AADD) | R1,688.02 |
 | Solid Waste | kg/day | R340.58 |
 
-⚠️ **Roads has two rate tiers.** The displayed R3,559.74 is the *average* of two rates in the
-escalation table (`AVERAGE('Unit Cost Escalation'!D19:D20)`), used only as a placeholder when
-demand is zero; the live calculation derives the effective rate from the actual amount. Working
-back from the Unit Demands table, the higher tier is **R4,840.69/trip**, implying a lower tier of
-roughly **R2,278.79/trip**. This is almost certainly the **PT2 (Public Transport zone)** split —
-see §4. *Needs confirmation before implementation.*
+**Roads has two unit-cost tiers.** A1 to A16 use the residential rate of
+**R4,840.69/trip**. B1 to E6 use the non-residential rate of **R2,278.79/trip**.
+These are not the PT2 reduction: PT2 reduces roads trips and roads amount by a further 5%.
 
 ## 3. Demand factors by land use
 
@@ -101,25 +108,30 @@ Note also that **retail carries nearly double the DC of office** per m² (R1,080
 
 ## 4. Modifiers
 
-**PT2 — Public Transport zone.** The calculator asks directly: *"Is the development located within
-Public Transport (PT2) zone?"* This appears to switch the roads rate to the lower tier.
+**PT2 — Public Transport zone.** The calculator asks directly whether the development is in a PT2
+zone. When it is, roads trips and the roads amount are both reduced by 5%. It does not change the
+two residential/non-residential roads unit-cost rates.
 
 This is a strong connection to the location-intelligence requirement: **transport proximity has
 two independent effects** — it changes which product is viable (apartments work where people don't
 need cars) *and* it directly reduces the DC the City charges. Both point the same way, and both
 can be derived from a map pin.
 
-**Exemptions** (toggleable in the calculator):
+**Exemptions** applied by the City's calculator:
 
 | Code | Exemption |
 |---|---|
-| B2 | First 3 bedrooms of a guest house |
-| C1 | Home occupation / house shop up to 50 m² per erf |
-| C2 | Home office up to 50 m² per erf |
-| E1 | ECDC up to 34 children per erf |
+| B2 | When one dwelling is present: first 3 guest rooms |
+| C1 | When one dwelling is present: first 50 m² |
+| C2 | When one dwelling is present: first 50 m² |
+| E1 | Always: first 34 learners |
 
-**VAT** is resolved from date bands on the `Admin_` sheet rather than hardcoded, so historic and
-future VAT rate changes are handled. Implement it the same way.
+B3 has no exemption threshold; C1 and C2 remain ordinary differences unless the one-dwelling rule
+allows their threshold treatment. The `-GLA` land-use lines never receive exemptions.
+
+**VAT** is 15% on each service amount. Link services are entered by the person **excluding VAT**
+and VAT is added. This differs on purpose from the City's spreadsheet, which adds the typed figure
+to the total as it is (Morné, 2 December 2026). The screen asks for the engineer's value excluding VAT.
 
 ## 5. Inputs the module needs
 
@@ -128,14 +140,12 @@ future VAT rate changes are handled. Implement it the same way.
 - **Date / financial year** — selects the rate column
 - **PT2 zone** — yes/no
 - **Per land use code: Existing Right quantity and Total New Right quantity**
-- Exemption toggles
 - Link services amount (manual entry)
 
 ## 6. Implementation notes
 
-- Rate tables belong in the **database, not the code bundle** — they change every 1 July with the
-  CPAF, and they are exactly the kind of IP that must not ship to the browser (see the IP gating
-  requirement in `ROADMAP.md`).
+- The pure calculation and extracted demand/cost data live in `src/lib/server/dc-core.js`, so the
+  Node test runner can execute the same calculation without Next.js or browser code.
 - The `Unit Cost Escalation` sheet holds rates by financial year to 2029, with a beyond-2029
   fallback column. Seed the table from it and add each year's published rates going forward.
 - Store demand factors as data too, keyed by code — the City adds and revises land use codes

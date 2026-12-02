@@ -1,0 +1,1222 @@
+[
+    {
+        "name":  "68 group houses under 200 m2",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "A9",
+                          "newRight":  68
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  187.85,
+                             "amount":  1838681.7997250305,
+                             "vat":  275802.26995875459,
+                             "total":  2114484.0696837851
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  82.28,
+                             "amount":  114080.18204627198,
+                             "vat":  17112.027306940796,
+                             "total":  131192.20935321276
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.95472,
+                             "amount":  261283.96697084815,
+                             "vat":  39192.595045627218,
+                             "total":  300476.56201647536
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  27.200000000000003,
+                             "amount":  756858.30337875965,
+                             "vat":  113528.74550681394,
+                             "total":  870387.04888557363
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  34,
+                             "amount":  116049.85754094596,
+                             "vat":  17407.478631141894,
+                             "total":  133457.33617208785
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  448.79999999999995,
+                             "amount":  309072.30859415111,
+                             "vat":  46360.846289122666,
+                             "total":  355433.15488327376
+                         }
+                     ],
+        "amount":  3396026.4182560071,
+        "vat":  509403.96273840108,
+        "total":  3905430.3809944089
+    },
+    {
+        "name":  "office 1000 m2",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "C2",
+                          "newRight":  1000
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  92.5,
+                             "amount":  426220.31372433266,
+                             "vat":  63933.0470586499,
+                             "total":  490153.36078298255
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  30,
+                             "amount":  41594.621553088953,
+                             "vat":  6239.1932329633428,
+                             "total":  47833.814786052295
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.1296,
+                             "amount":  35468.411805997486,
+                             "vat":  5320.2617708996231,
+                             "total":  40788.673576897112
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  3.6000000000000005,
+                             "amount":  100172.42250601231,
+                             "vat":  15025.863375901847,
+                             "total":  115198.28588191415
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  4,
+                             "amount":  13652.924416581878,
+                             "vat":  2047.9386624872816,
+                             "total":  15700.86307906916
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  30,
+                             "amount":  20659.913676079621,
+                             "vat":  3098.987051411943,
+                             "total":  23758.900727491564
+                         }
+                     ],
+        "amount":  637768.60768209281,
+        "vat":  95665.291152313934,
+        "total":  733433.898834407
+    },
+    {
+        "name":  "retail 2500 m2 in PT2",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  true,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "C3",
+                          "newRight":  2500
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  451.25,
+                             "amount":  2079263.9628984334,
+                             "vat":  311889.594434765,
+                             "total":  2391153.5573331984
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  225,
+                             "amount":  311959.66164816718,
+                             "vat":  46793.949247225079,
+                             "total":  358753.61089539225
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.69428571428571428,
+                             "amount":  190009.34896070082,
+                             "vat":  28501.402344105121,
+                             "total":  218510.75130480595
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  8,
+                             "amount":  222605.383346694,
+                             "vat":  33390.8075020041,
+                             "total":  255996.19084869808
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  10,
+                             "amount":  34132.3110414547,
+                             "vat":  5119.8466562182048,
+                             "total":  39252.157697672905
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  75,
+                             "amount":  51649.784190199054,
+                             "vat":  7747.4676285298574,
+                             "total":  59397.25181872891
+                         }
+                     ],
+        "amount":  2889620.4520856491,
+        "vat":  433443.06781284738,
+        "total":  3323063.5198984966
+    },
+    {
+        "name":  "one house rezoned to 500 m2 office",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  1,
+                          "code":  "A1",
+                          "newRight":  0
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "C2",
+                          "newRight":  500
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  42.25,
+                             "amount":  173958.02910650958,
+                             "vat":  26093.704365976435,
+                             "total":  200051.73347248603
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  14.87,
+                             "amount":  20617.067416481092,
+                             "vat":  3092.5601124721638,
+                             "total":  23709.627528953257
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  1.3000000000000003,
+                             "amount":  36173.374793837786,
+                             "vat":  5426.006219075668,
+                             "total":  41599.381012913451
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  1,
+                             "amount":  3413.2311041454695,
+                             "vat":  511.9846656218204,
+                             "total":  3925.21576976729
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  7.37,
+                             "amount":  5075.45212642356,
+                             "vat":  761.317818963534,
+                             "total":  5836.7699453870937
+                         }
+                     ],
+        "amount":  239237.15454739748,
+        "vat":  35885.573182109627,
+        "total":  275122.72772950708
+    },
+    {
+        "name":  "flats, shops and offices in PT2",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  true,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "A10",
+                          "newRight":  40
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "C3",
+                          "newRight":  800
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "C2",
+                          "newRight":  300
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  275.2625,
+                             "amount":  1809686.5951554666,
+                             "vat":  271452.98927331995,
+                             "total":  2081139.5844287865
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  103,
+                             "amount":  142808.2006656054,
+                             "vat":  21421.23009984081,
+                             "total":  164229.43076544622
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.64013142857142857,
+                             "amount":  175188.61974176616,
+                             "vat":  26278.292961264924,
+                             "total":  201466.91270303109
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  15.64,
+                             "amount":  435193.52444278676,
+                             "vat":  65279.028666418009,
+                             "total":  500472.55310920475
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  17.2,
+                             "amount":  58707.574991302077,
+                             "vat":  8806.1362486953112,
+                             "total":  67513.711239997385
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  315.8,
+                             "amount":  217480.02463019814,
+                             "vat":  32622.003694529718,
+                             "total":  250102.02832472784
+                         }
+                     ],
+        "amount":  2839064.5396271255,
+        "vat":  425859.68094406865,
+        "total":  3264924.2205711938
+    },
+    {
+        "name":  "warehouse to industrial",
+        "date":  "2025-10-01",
+        "rateYear":  "2025/2026",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "D2",
+                          "newRight":  5000
+                      },
+                      {
+                          "existingRight":  2000,
+                          "code":  "D1",
+                          "newRight":  0
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  240,
+                             "amount":  1045837.8306180876,
+                             "vat":  156875.67459271313,
+                             "total":  1202713.5052108006
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  90,
+                             "amount":  118010.08573791079,
+                             "vat":  17701.512860686616,
+                             "total":  135711.5985985974
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.42878571428571427,
+                             "amount":  110978.2167973046,
+                             "vat":  16646.732519595691,
+                             "total":  127624.9493169003
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  9.6,
+                             "amount":  252625.74240214945,
+                             "vat":  37893.861360322415,
+                             "total":  290519.60376247187
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  12,
+                             "amount":  38735.363391096689,
+                             "vat":  5810.3045086645034,
+                             "total":  44545.667899761189
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  90,
+                             "amount":  58615.226998523613,
+                             "vat":  8792.2840497785419,
+                             "total":  67407.511048302156
+                         }
+                     ],
+        "amount":  1624802.4659450725,
+        "vat":  243720.36989176087,
+        "total":  1868522.8358368331
+    },
+    {
+        "name":  "home office with one house",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  1,
+                          "code":  "A1",
+                          "newRight":  1
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "C2",
+                          "newRight":  120
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  6.475,
+                             "amount":  29835.421960703283,
+                             "vat":  4475.3132941054919,
+                             "total":  34310.735254808773
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  2.1,
+                             "amount":  2911.6235087162268,
+                             "vat":  436.743526307434,
+                             "total":  3348.3670350236607
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.009072,
+                             "amount":  2482.7888264198241,
+                             "vat":  372.4183239629736,
+                             "total":  2855.2071503827979
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  0.252,
+                             "amount":  7012.0695754208609,
+                             "vat":  1051.810436313129,
+                             "total":  8063.88001173399
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  0.28,
+                             "amount":  955.70470916073157,
+                             "vat":  143.35570637410973,
+                             "total":  1099.0604155348412
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  2.1,
+                             "amount":  1446.1939573255736,
+                             "vat":  216.92909359883603,
+                             "total":  1663.1230509244097
+                         }
+                     ],
+        "amount":  44643.802537746495,
+        "vat":  6696.570380661974,
+        "total":  51340.372918408473
+    },
+    {
+        "name":  "home business under 50 m2",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  1,
+                          "code":  "A3",
+                          "newRight":  1
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "C1",
+                          "newRight":  40
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         }
+                     ],
+        "amount":  0,
+        "vat":  0,
+        "total":  0
+    },
+    {
+        "name":  "guest house with one house",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  1,
+                          "code":  "A2",
+                          "newRight":  1
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "B2",
+                          "newRight":  8
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  11.25,
+                             "amount":  51837.605723229644,
+                             "vat":  7775.6408584844467,
+                             "total":  59613.246581714091
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  1.1,
+                             "amount":  1525.1361236132618,
+                             "vat":  228.77041854198927,
+                             "total":  1753.9065421552511
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.025199999999999997,
+                             "amount":  6896.6356289439545,
+                             "vat":  1034.4953443415932,
+                             "total":  7931.130973285548
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  0.675,
+                             "amount":  18782.329219877309,
+                             "vat":  2817.3493829815961,
+                             "total":  21599.678602858905
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  0.75,
+                             "amount":  2559.9233281091019,
+                             "vat":  383.98849921636526,
+                             "total":  2943.9118273254671
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  3.95,
+                             "amount":  2720.2219673504833,
+                             "vat":  408.03329510257248,
+                             "total":  3128.2552624530558
+                         }
+                     ],
+        "amount":  84321.851991123767,
+        "vat":  12648.277798668563,
+        "total":  96970.129789792321
+    },
+    {
+        "name":  "student beds with one house",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  1,
+                          "code":  "A2",
+                          "newRight":  1
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "B3",
+                          "newRight":  60
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "B3-GLA",
+                          "newRight":  100
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  39.25,
+                             "amount":  180855.646634379,
+                             "vat":  27128.346995156848,
+                             "total":  207983.99362953583
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  39.9,
+                             "amount":  55320.846665608311,
+                             "vat":  8298.1269998412463,
+                             "total":  63618.973665449557
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.0492,
+                             "amount":  13464.860037462009,
+                             "vat":  2019.7290056193012,
+                             "total":  15484.589043081311
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  6.3000000000000007,
+                             "amount":  175301.73938552153,
+                             "vat":  26295.260907828229,
+                             "total":  201597.00029334976
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  7,
+                             "amount":  23892.617729018286,
+                             "vat":  3583.8926593527426,
+                             "total":  27476.510388371029
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  33,
+                             "amount":  22725.905043687584,
+                             "vat":  3408.8857565531375,
+                             "total":  26134.79080024072
+                         }
+                     ],
+        "amount":  471561.61549567676,
+        "vat":  70734.242324351508,
+        "total":  542295.85782002821
+    },
+    {
+        "name":  "early childhood centre",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "E1",
+                          "newRight":  60
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "E1-GLA",
+                          "newRight":  200
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  39.3,
+                             "amount":  181086.03599314892,
+                             "vat":  27162.905398972336,
+                             "total":  208248.94139212125
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  9.379999999999999,
+                             "amount":  13005.251672265811,
+                             "vat":  1950.7877508398715,
+                             "total":  14956.039423105682
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.039941999999999991,
+                             "amount":  10931.167471876168,
+                             "vat":  1639.6751207814252,
+                             "total":  12570.842592657593
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  1.7600000000000002,
+                             "amount":  48973.184336272687,
+                             "vat":  7345.9776504409028,
+                             "total":  56319.161986713589
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  3.66,
+                             "amount":  12492.425841172419,
+                             "vat":  1873.8638761758627,
+                             "total":  14366.289717348282
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  26.54,
+                             "amount":  18277.136965438436,
+                             "vat":  2741.5705448157655,
+                             "total":  21018.7075102542
+                         }
+                     ],
+        "amount":  284765.20228017442,
+        "vat":  42714.78034202617,
+        "total":  327479.98262220062
+    },
+    {
+        "name":  "small childhood centre",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "E1",
+                          "newRight":  30
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         }
+                     ],
+        "amount":  0,
+        "vat":  0,
+        "total":  0
+    },
+    {
+        "name":  "hotel",
+        "date":  "2027-08-01",
+        "rateYear":  "2027/2028",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "B1",
+                          "newRight":  100
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "B1-GLA",
+                          "newRight":  2000
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  428.75,
+                             "amount":  2088987.5457853177,
+                             "vat":  313348.13186779764,
+                             "total":  2402335.6776531152
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  82,
+                             "amount":  120217.88440264575,
+                             "vat":  18032.682660396862,
+                             "total":  138250.5670630426
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.46280000000000004,
+                             "amount":  133927.38744048344,
+                             "vat":  20089.108116072515,
+                             "total":  154016.49555655595
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  20.700000000000003,
+                             "amount":  609053.33745768,
+                             "vat":  91358.000618652,
+                             "total":  700411.338076332
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  23,
+                             "amount":  83010.463099038636,
+                             "vat":  12451.569464855795,
+                             "total":  95462.032563894434
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  139,
+                             "amount":  101218.83960770119,
+                             "vat":  15182.825941155177,
+                             "total":  116401.66554885637
+                         }
+                     ],
+        "amount":  3136415.457792867,
+        "vat":  470462.31866892992,
+        "total":  3606877.7764617968
+    },
+    {
+        "name":  "shops replaced by flats",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  1000,
+                          "code":  "C3",
+                          "newRight":  0
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A11",
+                          "newRight":  20
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0,
+                             "amount":  0,
+                             "vat":  0,
+                             "total":  0
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  2.8,
+                             "amount":  77911.8841713429,
+                             "vat":  11686.782625701435,
+                             "total":  89598.666797044338
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  2.4000000000000004,
+                             "amount":  8191.7546499491282,
+                             "vat":  1228.7631974923693,
+                             "total":  9420.517847441497
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  63,
+                             "amount":  43385.8187197672,
+                             "vat":  6507.87280796508,
+                             "total":  49893.691527732284
+                         }
+                     ],
+        "amount":  129489.45754105924,
+        "vat":  19423.418631158886,
+        "total":  148912.87617221812
+    },
+    {
+        "name":  "school and care home",
+        "date":  "2028-09-01",
+        "rateYear":  "2028/2029",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "E2",
+                          "newRight":  400
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "E2-GLA",
+                          "newRight":  500
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "E3",
+                          "newRight":  80
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "E3-GLA",
+                          "newRight":  600
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  681.75,
+                             "amount":  3512336.9330033977,
+                             "vat":  526850.53995050967,
+                             "total":  4039187.4729539072
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  95.4,
+                             "amount":  147891.39632055996,
+                             "vat":  22183.709448083991,
+                             "total":  170075.10576864396
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.380656,
+                             "amount":  116479.10700910569,
+                             "vat":  17471.866051365854,
+                             "total":  133950.97306047153
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  27.88,
+                             "amount":  867395.28564703814,
+                             "vat":  130109.29284705571,
+                             "total":  997504.57849409385
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  57.199999999999996,
+                             "amount":  218293.26445864438,
+                             "vat":  32743.989668796654,
+                             "total":  251037.25412744103
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  509,
+                             "amount":  391925.609421599,
+                             "vat":  58788.841413239854,
+                             "total":  450714.45083483885
+                         }
+                     ],
+        "amount":  5254321.5958603444,
+        "vat":  788148.23937905172,
+        "total":  6042469.8352393974
+    },
+    {
+        "name":  "community uses",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  true,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "E4",
+                          "newRight":  300
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "E5",
+                          "newRight":  900
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "E6",
+                          "newRight":  4000
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  107.3025,
+                             "amount":  494427.08338816429,
+                             "vat":  74164.062508224641,
+                             "total":  568591.14589638892
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  18,
+                             "amount":  24956.772931853375,
+                             "vat":  3743.5159397780062,
+                             "total":  28700.288871631383
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.29165057142857148,
+                             "amount":  79817.766750640876,
+                             "vat":  11972.665012596131,
+                             "total":  91790.431763237008
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  5.84,
+                             "amount":  162501.9298430866,
+                             "vat":  24375.289476462989,
+                             "total":  186877.21931954959
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  4.8,
+                             "amount":  16383.509299898253,
+                             "vat":  2457.5263949847376,
+                             "total":  18841.03569488299
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  36,
+                             "amount":  24791.896411295544,
+                             "vat":  3718.7844616943312,
+                             "total":  28510.680872989877
+                         }
+                     ],
+        "amount":  802878.958624939,
+        "vat":  120431.84379374085,
+        "total":  923310.8024186797
+    },
+    {
+        "name":  "housing mix",
+        "date":  "2026-12-02",
+        "rateYear":  "2026/2027",
+        "pt2":  false,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "A1",
+                          "newRight":  3
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A2",
+                          "newRight":  4
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A3",
+                          "newRight":  5
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A4",
+                          "newRight":  6
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A5",
+                          "newRight":  7
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A6",
+                          "newRight":  8
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A7",
+                          "newRight":  9
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A8",
+                          "newRight":  10
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  140.45,
+                             "amount":  1374729.0858204977,
+                             "vat":  206209.36287307466,
+                             "total":  1580938.4486935723
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  31.78,
+                             "amount":  44062.569098572232,
+                             "vat":  6609.385364785835,
+                             "total":  50671.954463358066
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  1.539732,
+                             "amount":  421387.72104067996,
+                             "vat":  63208.158156101992,
+                             "total":  484595.87919678196
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  21.45,
+                             "amount":  596860.68409832323,
+                             "vat":  89529.102614748481,
+                             "total":  686389.78671307175
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  32.2,
+                             "amount":  109906.04155348413,
+                             "vat":  16485.906233022619,
+                             "total":  126391.94778650675
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  320.83,
+                             "amount":  220944.00348988749,
+                             "vat":  33141.600523483125,
+                             "total":  254085.60401337061
+                         }
+                     ],
+        "amount":  2767890.1051014448,
+        "vat":  415183.51576521673,
+        "total":  3183073.6208666614
+    },
+    {
+        "name":  "flats and extra units",
+        "date":  "2025-07-01",
+        "rateYear":  "2025/2026",
+        "pt2":  true,
+        "lines":  [
+                      {
+                          "existingRight":  0,
+                          "code":  "A12",
+                          "newRight":  50
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A13",
+                          "newRight":  2
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A14",
+                          "newRight":  3
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A15",
+                          "newRight":  25
+                      },
+                      {
+                          "existingRight":  0,
+                          "code":  "A16",
+                          "newRight":  1
+                      }
+                  ],
+        "services":  [
+                         {
+                             "name":  "Roads",
+                             "demand":  87.1625,
+                             "amount":  806836.89604275418,
+                             "vat":  121025.53440641312,
+                             "total":  927862.43044916727
+                         },
+                         {
+                             "name":  "Transport",
+                             "demand":  106.63,
+                             "amount":  139815.72713592698,
+                             "vat":  20972.359070389048,
+                             "total":  160788.08620631602
+                         },
+                         {
+                             "name":  "Stormwater",
+                             "demand":  0.47188000000000008,
+                             "amount":  122131.86959726294,
+                             "vat":  18319.780439589438,
+                             "total":  140451.65003685237
+                         },
+                         {
+                             "name":  "Sewerage",
+                             "demand":  19.08,
+                             "amount":  502093.663024272,
+                             "vat":  75314.0494536408,
+                             "total":  577407.71247791278
+                         },
+                         {
+                             "name":  "Water",
+                             "demand":  21.060000000000002,
+                             "amount":  67980.5627513747,
+                             "vat":  10197.084412706205,
+                             "total":  78177.6471640809
+                         },
+                         {
+                             "name":  "Solid Waste",
+                             "demand":  290.90999999999997,
+                             "amount":  189463.95206822781,
+                             "vat":  28419.592810234171,
+                             "total":  217883.54487846198
+                         }
+                     ],
+        "amount":  1828322.6706198186,
+        "vat":  274248.40059297276,
+        "total":  2102571.0712127914
+    }
+]

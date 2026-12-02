@@ -16,9 +16,7 @@ interface DcLineResult {
   per: LandUseOption["per"];
   newRight: number;
   existingRight: number;
-  additionalDemand: number;
-  ratePerUnit: number;
-  charge: number;
+  change: number;
 }
 
 /** The shape the printed report needs. Exported so the page can hold it. */
@@ -32,7 +30,7 @@ export interface DcSummary {
     name: string;
     unit: string;
     additionalDemand: number;
-    unitCost: number;
+    unitCost?: number;
     amount: number;
     vat: number;
     total: number;
@@ -57,6 +55,8 @@ interface Row {
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-ZA");
 const rand = (n: number) => `R${fmt(n)}`;
+const quantityFmt = (n: number, per: LandUseOption["per"]) =>
+  n.toLocaleString("en-ZA", { maximumFractionDigits: per === "m2" ? 2 : 0 });
 
 const PER_LABEL: Record<LandUseOption["per"], string> = {
   unit: "units",
@@ -100,6 +100,15 @@ export default function DevelopmentCharges({
   const [rows, setRows] = useState<Row[]>([{ code: "A11", newRight: "", existingRight: "" }]);
   const [pt2, setPt2] = useState(false);
   const [linkServices, setLinkServices] = useState("");
+  const [showActualDemand, setShowActualDemand] = useState(false);
+  const [actualDemand, setActualDemand] = useState({
+    roads: "",
+    transport: "",
+    stormwater: "",
+    sewerage: "",
+    water: "",
+    solidWaste: "",
+  });
   const [result, setResult] = useState<DcSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -150,20 +159,27 @@ export default function DevelopmentCharges({
     setError(null);
     setLoading(true);
     const lines = rows
-      .filter((r) => r.code && Number(r.newRight) > 0)
+      .filter((r) => r.code && (Number(r.newRight) > 0 || Number(r.existingRight) > 0))
       .map((r) => ({
         code: r.code,
         newRight: Number(r.newRight),
         existingRight: r.existingRight === "" ? 0 : Number(r.existingRight),
       }));
 
-    if (lines.length === 0) {
-      setError("Add at least one land use with a quantity");
+    const actual = Object.fromEntries(
+      Object.entries(actualDemand).map(([key, value]) => [key, value === "" ? 0 : Number(value)]),
+    );
+    const hasActualDemand = Object.values(actual).some((value) => Number(value) > 0);
+    if (lines.length === 0 && !hasActualDemand) {
+      setError("Add at least one land use or engineer demand");
       setLoading(false);
       return;
     }
 
     try {
+      const residentialUnits = lines
+        .filter((line) => /^(A1|A2|A3|A4|A5|A6|A7|A8|A9|A10|A11|A12|A15)$/.test(line.code))
+        .reduce((sum, line) => sum + line.newRight, 0);
       const res = await fetch("/api/development-charges", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -173,7 +189,8 @@ export default function DevelopmentCharges({
           pt2,
           rateYear,
           linkServices: linkServices === "" ? 0 : Number(linkServices),
-          compareTypologiesForUnits: lines[0].newRight,
+          actualDemand: actual,
+          compareTypologiesForUnits: residentialUnits > 0 ? residentialUnits : undefined,
         }),
       });
       const data = await res.json();
@@ -251,23 +268,39 @@ export default function DevelopmentCharges({
 
       {active && (
         <>
+          <p className="mt-4 text-xs leading-relaxed text-navy/60">
+            Enter what the site may already build today, in any land use, so it is credited.
+          </p>
           <div className="mt-4 space-y-2">
             {rows.map((row, i) => {
               const use = landUses.find((u) => u.value === row.code);
+              const help =
+                row.code === "A5" || row.code === "A6"
+                  ? "A City certificate is needed for the state-funded or affordable-housing classification."
+                  : row.code === "A13" || row.code === "A14"
+                    ? "Enter only the additional dwelling units that are chargeable. The first additional unit up to 60 m² is exempt."
+                    : row.code === "A10" || row.code === "A11" || row.code === "A12"
+                      ? "Flats are measured on floor space, not gross lettable area."
+                      : row.code === "B2"
+                        ? "Enter the total number of guest rooms."
+                        : "";
               return (
                 <div key={i} className="grid grid-cols-12 gap-2">
+                  <div className="col-span-12 sm:col-span-6">
                   <select
                     value={row.code}
                     onChange={(e) => update(i, { code: e.target.value })}
-                    className="col-span-6 rounded border border-navy/20 px-2 py-2 text-xs"
+                    className="w-full rounded border border-navy/20 px-2 py-2 text-xs"
                   >
                     {landUses.map((u) => (
                       <option key={u.value} value={u.value}>{u.label}</option>
                     ))}
                   </select>
-                  <div className="col-span-3">
+                  {help && <p className="mt-1 text-[10px] leading-relaxed text-navy/50">{help}</p>}
+                  </div>
+                  <div className="col-span-5 sm:col-span-2">
                     <NumberInput
-                      decimals={0}
+                      decimals={use?.per === "m2" ? 2 : 0}
                       placeholder="New"
                       value={row.newRight}
                       onChange={(v) => update(i, { newRight: v })}
@@ -277,9 +310,9 @@ export default function DevelopmentCharges({
                       New right{use ? ` (${PER_LABEL[use.per]})` : ""}
                     </span>
                   </div>
-                  <div className="col-span-3">
+                  <div className="col-span-5 sm:col-span-2">
                     <NumberInput
-                      decimals={0}
+                      decimals={use?.per === "m2" ? 2 : 0}
                       placeholder="0"
                       value={row.existingRight}
                       onChange={(v) => update(i, { existingRight: v })}
@@ -287,6 +320,14 @@ export default function DevelopmentCharges({
                     />
                     <span className="mt-0.5 block text-[10px] text-navy/40">Existing right</span>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setRows((prev) => prev.filter((_, j) => j !== i))}
+                    className="col-span-2 self-start rounded border border-navy/15 px-2 py-2 text-xs text-navy/50 hover:text-red-700 sm:col-span-2"
+                    aria-label={`Remove ${use?.label ?? "land use"}`}
+                  >
+                    Remove
+                  </button>
                 </div>
               );
             })}
@@ -299,6 +340,37 @@ export default function DevelopmentCharges({
           >
             + Add a land use
           </button>
+
+          <details
+            open={showActualDemand}
+            onToggle={(event) => setShowActualDemand(event.currentTarget.open)}
+            className="mt-4 rounded border border-navy/10 px-3 py-2"
+          >
+            <summary className="cursor-pointer text-xs font-medium text-navy">
+              Other: enter demand from your engineer
+            </summary>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {([
+                ["roads", "Roads", "trips/day"],
+                ["transport", "Transport", "person trips/peak period"],
+                ["stormwater", "Stormwater", "ha x C"],
+                ["sewerage", "Sewerage", "kl/day"],
+                ["water", "Water", "kl/day"],
+                ["solidWaste", "Solid Waste", "kg/day"],
+              ] as const).map(([key, label, unit]) => (
+                <label key={key} className="text-[11px] text-navy/50">
+                  {label} ({unit})
+                  <NumberInput
+                    decimals={2}
+                    placeholder="0"
+                    value={actualDemand[key]}
+                    onChange={(value) => setActualDemand((prev) => ({ ...prev, [key]: value }))}
+                    className="mt-1 w-full rounded border border-navy/20 px-2 py-2 text-xs"
+                  />
+                </label>
+              ))}
+            </div>
+          </details>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div>
@@ -314,7 +386,7 @@ export default function DevelopmentCharges({
               </select>
             </div>
             <div>
-              <label className="block text-[11px] text-navy/50">Link services (ZAR)</label>
+              <label className="block text-[11px] text-navy/50">Link services (R, excl VAT)</label>
               <NumberInput
                 decimals={0}
                 placeholder="From your engineer"
@@ -322,6 +394,9 @@ export default function DevelopmentCharges({
                 onChange={setLinkServices}
                 className="mt-1 w-full rounded border border-navy/20 px-2 py-2 text-xs"
               />
+              <p className="mt-1 text-[11px] text-navy/50">
+                Ask your engineer to give this value excluding VAT.  VAT is added here.
+              </p>
             </div>
             <label className="flex cursor-pointer items-center gap-2 self-end pb-2 text-xs text-navy/70">
               <input type="checkbox" checked={pt2} onChange={(e) => setPt2(e.target.checked)} />
@@ -376,7 +451,9 @@ export function ServiceTable({ services }: { services: DcSummary["services"] }) 
               <td className="py-1.5 text-right tabular-nums">
                 {s.additionalDemand.toLocaleString("en-ZA", { maximumFractionDigits: 2 })}
               </td>
-              <td className="py-1.5 text-right tabular-nums text-navy/60">{rand(s.unitCost)}</td>
+              <td className="py-1.5 text-right tabular-nums text-navy/60">
+                {s.unitCost === undefined ? "—" : rand(s.unitCost)}
+              </td>
               <td className="py-1.5 text-right tabular-nums">{rand(s.amount)}</td>
               <td className="py-1.5 text-right tabular-nums text-navy/60">{rand(s.vat)}</td>
               <td className="py-1.5 text-right tabular-nums">{rand(s.total)}</td>
@@ -397,9 +474,7 @@ function DcReport({ result }: { result: DcSummary }) {
             <th className="py-2 font-medium">Land use</th>
             <th className="py-2 text-right font-medium">New</th>
             <th className="py-2 text-right font-medium">Existing</th>
-            <th className="py-2 text-right font-medium">Charged on</th>
-            <th className="py-2 text-right font-medium">Rate</th>
-            <th className="py-2 text-right font-medium">Charge</th>
+            <th className="py-2 text-right font-medium">Change</th>
           </tr>
         </thead>
         <tbody>
@@ -409,35 +484,33 @@ function DcReport({ result }: { result: DcSummary }) {
                 <span className="font-medium text-navy">{l.code}</span>
                 <span className="ml-1.5 text-navy/50">{l.label}</span>
               </td>
-              <td className="py-2 text-right tabular-nums">{fmt(l.newRight)}</td>
+              <td className="py-2 text-right tabular-nums">{quantityFmt(l.newRight, l.per)}</td>
               <td className="py-2 text-right tabular-nums text-navy/50">
-                {l.existingRight ? fmt(l.existingRight) : "—"}
+                {l.existingRight ? quantityFmt(l.existingRight, l.per) : "—"}
               </td>
               <td className="py-2 text-right tabular-nums font-medium">
-                {fmt(l.additionalDemand)}
+                {quantityFmt(l.change, l.per)}
               </td>
-              <td className="py-2 text-right tabular-nums text-navy/60">{rand(l.ratePerUnit)}</td>
-              <td className="py-2 text-right tabular-nums">{rand(l.charge)}</td>
             </tr>
           ))}
         </tbody>
         <tfoot className="text-navy/70">
           <tr>
-            <td colSpan={5} className="py-1.5 text-right">Bulk services</td>
+            <td colSpan={3} className="py-1.5 text-right">Bulk services</td>
             <td className="py-1.5 text-right tabular-nums">{rand(result.bulkServices)}</td>
           </tr>
           {result.linkServices > 0 && (
             <tr>
-              <td colSpan={5} className="py-1.5 text-right">Link services</td>
+              <td colSpan={3} className="py-1.5 text-right">Link services (excl VAT)</td>
               <td className="py-1.5 text-right tabular-nums">{rand(result.linkServices)}</td>
             </tr>
           )}
           <tr>
-            <td colSpan={5} className="py-1.5 text-right">VAT</td>
+            <td colSpan={3} className="py-1.5 text-right">VAT</td>
             <td className="py-1.5 text-right tabular-nums">{rand(result.vat)}</td>
           </tr>
           <tr className="border-t border-navy/20 text-sm font-medium text-navy">
-            <td colSpan={5} className="py-2.5 text-right">
+            <td colSpan={3} className="py-2.5 text-right">
               Total payable to {result.municipalityName}
             </td>
             <td className="py-2.5 text-right tabular-nums">{rand(result.total)}</td>
@@ -457,7 +530,12 @@ function DcReport({ result }: { result: DcSummary }) {
       {result.comparison && (
         <div className="mt-5">
           <h3 className="text-xs font-medium text-navy">
-            The same {fmt(result.lines[0].newRight)} units, by typology
+            {result.comparison.rows.length
+              ? `The same ${result.lines
+                  .filter((line) => /^(A1|A2|A3|A4|A5|A6|A7|A8|A9|A10|A11|A12|A15)$/.test(line.code))
+                  .reduce((sum, line) => sum + line.newRight, 0)
+                  .toLocaleString("en-ZA", { maximumFractionDigits: 2 })} units, by typology`
+              : "Residential typology comparison"}
           </h3>
           {/* This is the part developers do not price at concept stage: unit
               size alone moves the charge by millions. */}

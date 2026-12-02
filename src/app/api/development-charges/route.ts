@@ -42,6 +42,14 @@ export async function POST(request: Request) {
     linkServices?: number;
     /** When set, the response also carries the typology comparison. */
     compareTypologiesForUnits?: number;
+    actualDemand?: {
+      roads?: number;
+      transport?: number;
+      stormwater?: number;
+      sewerage?: number;
+      water?: number;
+      solidWaste?: number;
+    };
   };
   try {
     body = await request.json();
@@ -56,13 +64,18 @@ export async function POST(request: Request) {
       pt2: body.pt2,
       rateYear: body.rateYear,
       linkServices: body.linkServices,
+      actualDemand: body.actualDemand,
     });
 
-    const units = Number(body.compareTypologiesForUnits);
-    const comparison =
-      Number.isFinite(units) && units > 0
-        ? typologyComparison(units, Boolean(body.pt2), result.rateYear)
-        : undefined;
+    const residentialCodes = new Set([
+      "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8",
+      "A9", "A10", "A11", "A12", "A15",
+    ]);
+    const units = (body.lines ?? []).reduce(
+      (sum, line) => sum + (residentialCodes.has(line.code) ? Number(line.newRight ?? 0) : 0),
+      0,
+    );
+    const comparison = typologyComparison(units, Boolean(body.pt2), result.rateYear);
 
     return NextResponse.json({ ...result, comparison });
   } catch (e) {
