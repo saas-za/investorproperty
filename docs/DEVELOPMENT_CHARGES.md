@@ -175,7 +175,7 @@ Check these regularly, and always after 1 July.
 
 - City of Cape Town: https://www.capetown.gov.za/work-and-business/planning-portal/tariffs-and-charges/development-charges/
   Offers the calculator as a zip: https://www.capetown.gov.za/_documents/resource.capetown.gov.za/cityassets/Media%20Centre%20Assets/Development_Charges_Calculator.zip
-  The page itself states no version, year or rates, so open the calculator and compare its "Unit Cost Escalation" sheet with `src/lib/server/dc-engine.ts`.
+  The page itself states no version, year or rates, so open the calculator and compare its "Unit Cost Escalation" sheet with `src/lib/server/dc-core.js`.
 - City of Johannesburg: https://www.joburg.org.za/development-planning/land-use-development-management/legal-administration/
   Development contributions policy (approved 2021): https://www.joburg.org.za/coj_dc_policy_final_30_june_2021-2/
   Calculator spreadsheet: https://www.joburg.org.za/coj_development_calculator-2/
