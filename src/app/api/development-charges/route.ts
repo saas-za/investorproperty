@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import {
   calculateDevelopmentCharges,
   DcInputError,
-  DEFAULT_RATE_YEAR,
+  currentRateYear,
   landUseOptions,
   rateYearOptions,
   typologyComparison,
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   return NextResponse.json({
     landUses: landUseOptions(municipality),
     rateYears: rateYearOptions(),
-    defaultRateYear: DEFAULT_RATE_YEAR,
+    defaultRateYear: currentRateYear(),
   });
 }
 

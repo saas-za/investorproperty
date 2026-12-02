@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import CoctZoningCheck from "@/components/CoctZoningCheck";
 import ContactCta from "@/components/ContactCta";
-import DevelopmentCharges, { type DcSummary } from "@/components/DevelopmentCharges";
+import DevelopmentCharges, { ServiceTable, type DcSummary } from "@/components/DevelopmentCharges";
 import NumberInput from "@/components/NumberInput";
 import PoweredByParcello from "@/components/PoweredByParcello";
 import ParcelMap, {
@@ -1660,9 +1660,10 @@ function Report({
                 </tr>
               </tfoot>
             </table>
+            <ServiceTable services={dc.services} />
             <p className="mt-2 text-[11px] leading-relaxed text-navy/45">
               Charged on the increase in demand — existing rights are credited. Rates are the{" "}
-              {dc.rateYear} figures{dc.projectedRates ? ", projected forward by the CPAF" : ""} and
+              {dc.rateYear} figures{dc.projectedRates ? ", projected" : ""} and
               escalate every 1 July.
               {dc.linkServices === 0 &&
                 " Link services are not included; the City does not derive them."}

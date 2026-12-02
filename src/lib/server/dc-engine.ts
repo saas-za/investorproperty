@@ -32,73 +32,77 @@ interface LandUse {
   per: "unit" | "m2" | "room" | "bed" | "learner";
   category: "Residential" | "Business" | "Industrial" | "Institutional" | "Other";
   /**
-   * Total charge per unit, excluding VAT and link services, at the base rate
-   * year. Derived from the six per-service demand factors in the source
-   * workbook; carried as a total because that is the figure the calculator
-   * itself reports and the only one that survives verification against it.
+   * Cost per unit for each of the six services, excluding VAT, at the source
+   * workbook's BASE unit costs (June 2014), in the order of `SERVICES`.
+   * Multiply by the rate year's factor; never show these as current figures.
    */
-  chargePerUnit: number;
-  /** Roads share of the total, which is the part PT2 discounts. */
-  roadsTripsPerUnit?: number;
+  baseCosts: number[];
 }
 
 /**
- * Cape Town land uses, at 2025/26 rates excluding VAT.
+ * Cape Town land uses, excluding VAT, at the base unit costs (see RATE_YEARS).
  *
  * Only the codes a land estimate actually reaches for are carried. The full
  * calculator has 30+; the rest are added when someone needs them, since each
  * one has to be checked against the workbook rather than guessed.
  */
 const CPT_LAND_USES: LandUse[] = [
-  { code: "A1", label: "Residential, erf over 1 000 m²", per: "unit", category: "Residential", chargePerUnit: 39_755.09, roadsTripsPerUnit: 4.0 },
-  { code: "A2", label: "Residential, erf over 650 m²", per: "unit", category: "Residential", chargePerUnit: 36_012.28, roadsTripsPerUnit: 3.8 },
-  { code: "A3", label: "Residential, erf over 350 m²", per: "unit", category: "Residential", chargePerUnit: 32_142.19, roadsTripsPerUnit: 3.6 },
-  { code: "A4", label: "Residential, erf under 350 m²", per: "unit", category: "Residential", chargePerUnit: 28_410.59, roadsTripsPerUnit: 3.5 },
-  { code: "A5", label: "State funded housing", per: "unit", category: "Residential", chargePerUnit: 10_065.14, roadsTripsPerUnit: 0.375 },
-  { code: "A6", label: "GAP / affordable housing", per: "unit", category: "Residential", chargePerUnit: 13_514.99, roadsTripsPerUnit: 0.75 },
-  { code: "A7", label: "Group housing, erf over 650 m²", per: "unit", category: "Residential", chargePerUnit: 35_106.24, roadsTripsPerUnit: 3.75 },
-  { code: "A8", label: "Group housing, erf over 200 m²", per: "unit", category: "Residential", chargePerUnit: 27_984.44, roadsTripsPerUnit: 3.188 },
-  { code: "A9", label: "Group housing, erf under 200 m²", per: "unit", category: "Residential", chargePerUnit: 24_698.70, roadsTripsPerUnit: 2.762 },
-  { code: "A10", label: "Flats over 70 m² per unit", per: "unit", category: "Residential", chargePerUnit: 22_048.15, roadsTripsPerUnit: 2.75 },
-  { code: "A11", label: "Flats under 70 m² per unit", per: "unit", category: "Residential", chargePerUnit: 17_618.42, roadsTripsPerUnit: 2.0 },
-  { code: "A12", label: "Flats under 30 m² per unit", per: "unit", category: "Residential", chargePerUnit: 13_997.29, roadsTripsPerUnit: 1.35 },
-  { code: "A15", label: "Affordable rental unit", per: "unit", category: "Residential", chargePerUnit: 5_627.09, roadsTripsPerUnit: 0.35 },
-  { code: "A16", label: "Rural / agricultural / undetermined", per: "unit", category: "Residential", chargePerUnit: 39_755.09, roadsTripsPerUnit: 4.0 },
-  { code: "B1", label: "Hotel", per: "room", category: "Business", chargePerUnit: 14_604.55 },
-  { code: "B3", label: "Boarding / student accommodation", per: "bed", category: "Business", chargePerUnit: 4_636.17 },
-  { code: "C1", label: "General business", per: "m2", category: "Business", chargePerUnit: 808.41 },
-  { code: "C2", label: "Office", per: "m2", category: "Business", chargePerUnit: 552.39 },
-  { code: "C3", label: "Retail / shop", per: "m2", category: "Business", chargePerUnit: 1_080.04 },
-  { code: "D1", label: "Warehouse", per: "m2", category: "Industrial", chargePerUnit: 246.14 },
-  { code: "D2", label: "Industrial", per: "m2", category: "Industrial", chargePerUnit: 391.36 },
-  { code: "E2", label: "Schools / universities", per: "learner", category: "Institutional", chargePerUnit: 6_008.11 },
-  { code: "E6", label: "Public open space", per: "m2", category: "Other", chargePerUnit: 10.94 },
+  { code: "A1", label: "Residential, erf over 1 000 m²", per: "unit", category: "Residential", baseCosts: [19362.76, 89.1397, 9135.9225, 6880.62, 1688.02, 2598.6254] },
+  { code: "A2", label: "Residential, erf over 650 m²", per: "unit", category: "Residential", baseCosts: [18394.622, 89.1397, 6598.1663, 6880.62, 1519.218, 2530.5094] },
+  { code: "A3", label: "Residential, erf over 350 m²", per: "unit", category: "Residential", baseCosts: [17426.484, 377.1295, 4716.5723, 6192.558, 1181.614, 2247.828] },
+  { code: "A4", label: "Residential, erf under 350 m²", per: "unit", category: "Residential", baseCosts: [16942.415, 377.1295, 2494.7159, 5504.496, 844.01, 2247.828] },
+  { code: "A5", label: "State funded housing", per: "unit", category: "Residential", baseCosts: [1815.2588, 459.4123, 1055.7066, 4816.434, 675.208, 1243.117] },
+  { code: "A6", label: "GAP / affordable housing", per: "unit", category: "Residential", baseCosts: [3630.5175, 829.6849, 1979.4499, 4816.434, 675.208, 1583.697] },
+  { code: "A7", label: "Group housing, erf over 650 m²", per: "unit", category: "Residential", baseCosts: [18152.5875, 377.1295, 6334.2396, 6192.558, 1519.218, 2530.5094] },
+  { code: "A8", label: "Group housing, erf over 200 m²", per: "unit", category: "Residential", baseCosts: [15429.6994, 377.1295, 3581.2816, 5504.496, 844.01, 2247.828] },
+  { code: "A9", label: "Group housing, erf under 200 m²", per: "unit", category: "Residential", baseCosts: [13372.4061, 829.6849, 1900.2719, 5504.496, 844.01, 2247.828] },
+  { code: "A10", label: "Flats over 70 m² per unit", per: "unit", category: "Residential", baseCosts: [13311.8975, 377.1295, 1282.6835, 4128.372, 540.1664, 2407.9006] },
+  { code: "A11", label: "Flats under 70 m² per unit", per: "unit", category: "Residential", baseCosts: [9681.38, 829.6849, 855.1223, 4128.372, 540.1664, 1583.697] },
+  { code: "A12", label: "Flats under 30 m² per unit", per: "unit", category: "Residential", baseCosts: [6534.9315, 994.2505, 676.735, 3990.7596, 506.406, 1294.204] },
+  { code: "A15", label: "Affordable rental unit", per: "unit", category: "Residential", baseCosts: [1694.2415, 857.1125, 473.7145, 1541.2589, 209.3145, 851.45] },
+  { code: "A16", label: "Rural / agricultural / undetermined", per: "unit", category: "Residential", baseCosts: [19362.76, 89.1397, 9135.9225, 6880.62, 1688.02, 2598.6254] },
+  { code: "B1", label: "Hotel", per: "room", category: "Business", baseCosts: [11799.1819, 150.8518, 274.4837, 1857.7674, 253.203, 269.0582] },
+  { code: "B3", label: "Boarding / student accommodation", per: "bed", category: "Business", baseCosts: [2420.345, 421.6994, 75.7943, 1362.3628, 185.6822, 170.29] },
+  { code: "C1", label: "General business", per: "m2", category: "Business", baseCosts: [663.1745, 41.1414, 37.5878, 49.5405, 6.7521, 10.2174] },
+  { code: "C2", label: "Office", per: "m2", category: "Business", baseCosts: [447.7638, 20.5707, 17.541, 49.5405, 6.7521, 10.2174] },
+  { code: "C3", label: "Retail / shop", per: "m2", category: "Business", baseCosts: [919.7311, 61.7121, 37.5878, 44.036, 6.7521, 10.2174] },
+  { code: "D1", label: "Warehouse", per: "m2", category: "Industrial", baseCosts: [145.2207, 20.5707, 19.345, 44.036, 6.7521, 10.2174] },
+  { code: "D2", label: "Industrial", per: "m2", category: "Industrial", baseCosts: [290.4414, 20.5707, 19.345, 44.036, 6.7521, 10.2174] },
+  { code: "E2", label: "Schools / universities", per: "learner", category: "Institutional", baseCosts: [4840.69, 89.1397, 73.0874, 550.4496, 185.6822, 269.0582] },
+  { code: "E6", label: "Public open space", per: "m2", category: "Other", baseCosts: [0, 0, 4.0604, 6.8806, 0, 0] },
 ];
 
-/**
- * Roads unit cost per trip/day. The workbook's headline R3,559.74 is the
- * average of the two tiers and is only a placeholder; the live calculation
- * uses the tier that applies. See §2 of `docs/DEVELOPMENT_CHARGES.md` — the
- * lower tier is derived, not published, and is flagged there as needing
- * confirmation against the City before anyone relies on the PT2 figure.
- */
-const ROADS_RATE_STANDARD = 4_840.69;
-const ROADS_RATE_PT2 = 2_278.79;
+/** The six bulk services, with the workbook's base unit cost (June 2014). */
+const SERVICES = [
+  { name: "Roads", unit: "trips/day", baseUnitCost: 4_840.69 },
+  { name: "Transport", unit: "person trips/peak period", baseUnitCost: 685.69 },
+  { name: "Stormwater", unit: "ha × C", baseUnitCost: 135_347 },
+  { name: "Sewerage", unit: "kl/day", baseUnitCost: 13_761.24 },
+  { name: "Water", unit: "kl/day", baseUnitCost: 1_688.02 },
+  { name: "Solid waste", unit: "kg/day", baseUnitCost: 340.58 },
+];
+
+/** Inside a PT2 zone the City's calculator reduces the roads component by 5%. */
+const PT2_ROADS_REDUCTION = 0.05;
 
 /**
- * Unit costs escalate on 1 July by the City's CPAF, and the charge uses the
- * rate applying when the application is made — so the financial year is an
- * input, not a constant. Only 2025/26 has been read off the workbook; the
- * later years carry the City's own medium-term CPAF assumption and are
- * labelled as projections wherever they are used.
+ * Unit costs escalate on 1 July.  Each factor is the workbook's roads unit cost
+ * for that year over its June 2014 base; the six services move together.
+ * 2026/27 onward is the workbook's own 5.74% a year projection.
  */
 const RATE_YEARS: Record<string, { factor: number; projected: boolean }> = {
-  "2025/26": { factor: 1.0, projected: false },
-  "2026/27": { factor: 1.055, projected: true },
-  "2027/28": { factor: 1.113, projected: true },
+  "2025/26": { factor: 9_256.7 / 4_840.69, projected: false },
+  "2026/27": { factor: 9_788.03 / 4_840.69, projected: true },
+  "2027/28": { factor: 10_349.86 / 4_840.69, projected: true },
+  "2028/29": { factor: 10_943.95 / 4_840.69, projected: true },
 };
 
-export const DEFAULT_RATE_YEAR = "2025/26";
+/** The City's financial year runs from 1 July; kept within the years loaded. */
+export function currentRateYear(now = new Date()): string {
+  const start = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const clamped = Math.min(Math.max(start, 2025), 2028);
+  return `${clamped}/${String(clamped + 1).slice(2)}`;
+}
 
 /** Resolved from date bands in the source workbook rather than hardcoded there. */
 const VAT_RATE = 0.15;
@@ -135,6 +139,17 @@ export interface DcLineResult {
   charge: number;
 }
 
+/** One of the six services, across all the land uses entered. */
+export interface DcServiceResult {
+  name: string;
+  unit: string;
+  additionalDemand: number;
+  unitCost: number;
+  amount: number;
+  vat: number;
+  total: number;
+}
+
 export interface DcResult {
   municipality: MunicipalityCode;
   municipalityName: string;
@@ -143,6 +158,7 @@ export interface DcResult {
   projectedRates: boolean;
   pt2: boolean;
   lines: DcLineResult[];
+  services: DcServiceResult[];
   bulkServices: number;
   linkServices: number;
   vat: number;
@@ -174,19 +190,15 @@ export function rateYearOptions() {
   }));
 }
 
-/**
- * The charge for one land use, at the requested year's rates, with the roads
- * component swapped to the PT2 tier where that applies.
- */
+/** Per-unit cost of each service at the requested year, less the PT2 roads reduction. */
+function serviceRates(use: LandUse, pt2: boolean, escalation: number): number[] {
+  return use.baseCosts.map(
+    (cost, i) => cost * escalation * (pt2 && i === 0 ? 1 - PT2_ROADS_REDUCTION : 1),
+  );
+}
+
 function rateFor(use: LandUse, pt2: boolean, escalation: number): number {
-  let charge = use.chargePerUnit;
-  if (pt2 && use.roadsTripsPerUnit) {
-    const roadsDelta = use.roadsTripsPerUnit * (ROADS_RATE_PT2 - ROADS_RATE_STANDARD);
-    // Floor at zero: the roads component cannot take the total negative, and
-    // the City never refunds.
-    charge = Math.max(0, charge + roadsDelta);
-  }
-  return charge * escalation;
+  return serviceRates(use, pt2, escalation).reduce((a, b) => a + b, 0);
 }
 
 export function calculateDevelopmentCharges(input: DcInput): DcResult {
@@ -199,7 +211,7 @@ export function calculateDevelopmentCharges(input: DcInput): DcResult {
     throw new DcInputError("At least one land use is required");
   }
 
-  const rateYear = input.rateYear ?? DEFAULT_RATE_YEAR;
+  const rateYear = input.rateYear || currentRateYear();
   const yearMeta = RATE_YEARS[rateYear];
   if (!yearMeta) throw new DcInputError(`No rates loaded for ${rateYear}`);
 
@@ -235,11 +247,31 @@ export function calculateDevelopmentCharges(input: DcInput): DcResult {
   });
 
   const bulkServices = lines.reduce((s, l) => s + l.charge, 0);
+
+  const services: DcServiceResult[] = SERVICES.map((service, i) => {
+    const roadsShare = pt2 && i === 0 ? 1 - PT2_ROADS_REDUCTION : 1;
+    let amount = 0;
+    let additionalDemand = 0;
+    for (const l of lines) {
+      const use = CPT_LAND_USES.find((u) => u.code === l.code)!;
+      amount += l.additionalDemand * serviceRates(use, pt2, yearMeta.factor)[i];
+      additionalDemand += l.additionalDemand * (use.baseCosts[i] / service.baseUnitCost) * roadsShare;
+    }
+    return {
+      name: service.name,
+      unit: service.unit,
+      additionalDemand,
+      unitCost: service.baseUnitCost * yearMeta.factor,
+      amount,
+      vat: amount * VAT_RATE,
+      total: amount * (1 + VAT_RATE),
+    };
+  });
   const vat = (bulkServices + linkServices) * VAT_RATE;
 
   const notes: string[] = [
     "Charged on the increase in demand — existing development rights are credited, and the difference is floored at zero.",
-    `Rates are the City of Cape Town's ${rateYear} figures${yearMeta.projected ? ", projected forward by the CPAF" : ""}. They escalate every 1 July, and the charge uses the rate applying when the application is made.`,
+    `Rates are the City of Cape Town's ${rateYear} figures${yearMeta.projected ? ", projected at the escalation in the City's calculator, so confirm them against its current version" : ""}. They escalate every 1 July, and the charge uses the rate applying when the application is made.`,
   ];
   if (linkServices === 0) {
     notes.push(
@@ -248,7 +280,7 @@ export function calculateDevelopmentCharges(input: DcInput): DcResult {
   }
   if (pt2) {
     notes.push(
-      "The PT2 roads rate has been applied. The lower tier is derived from the published workbook rather than separately published, so confirm it with the City before relying on the figure.",
+      "Inside a PT2 transport zone the roads component is reduced by 5%, as in the City's calculator.",
     );
   }
 
@@ -268,6 +300,7 @@ export function calculateDevelopmentCharges(input: DcInput): DcResult {
     projectedRates: yearMeta.projected,
     pt2,
     lines,
+    services,
     bulkServices,
     linkServices,
     vat,
@@ -286,9 +319,9 @@ export function calculateDevelopmentCharges(input: DcInput): DcResult {
 export function typologyComparison(
   units: number,
   pt2 = false,
-  rateYear = DEFAULT_RATE_YEAR,
+  rateYear = currentRateYear(),
 ) {
-  const yearMeta = RATE_YEARS[rateYear] ?? RATE_YEARS[DEFAULT_RATE_YEAR];
+  const yearMeta = RATE_YEARS[rateYear] ?? RATE_YEARS[currentRateYear()];
   const residential = CPT_LAND_USES.filter((u) => u.category === "Residential");
   const rows = residential.map((u) => {
     const perUnit = rateFor(u, pt2, yearMeta.factor) * (1 + VAT_RATE);

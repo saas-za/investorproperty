@@ -8,6 +8,11 @@ Industrial model draws its BICL figures from.
 than the spreadsheet looks — six services, one demand factor per land use per service, one rate
 per service per financial year. No hidden black box.
 
+> **Correction, 2 December 2026.** The unit costs and totals in sections 2 and 3 are the workbook's
+> June 2014 BASE figures, not 2025/26 rates.  Current-year charges are those figures times the year's
+> factor (2025/26: 1.912; 2026/27: 2.022).  PT2 reduces the roads component by 5%; the second roads
+> rate in the escalation table is not the PT2 rate.  `src/lib/server/dc-engine.ts` is correct.
+
 ## 1. The formula
 
 ```

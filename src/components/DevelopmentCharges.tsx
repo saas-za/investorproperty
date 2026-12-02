@@ -28,6 +28,15 @@ export interface DcSummary {
   projectedRates: boolean;
   pt2: boolean;
   lines: DcLineResult[];
+  services: {
+    name: string;
+    unit: string;
+    additionalDemand: number;
+    unitCost: number;
+    amount: number;
+    vat: number;
+    total: number;
+  }[];
   bulkServices: number;
   linkServices: number;
   vat: number;
@@ -342,6 +351,43 @@ export default function DevelopmentCharges({
   );
 }
 
+/** The six services the City charges for, laid out as its own calculator does. */
+export function ServiceTable({ services }: { services: DcSummary["services"] }) {
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="w-full text-xs">
+        <thead>
+          <tr className="border-b border-navy/10 text-left text-[10px] uppercase tracking-wide text-navy/40">
+            <th className="py-2 font-medium">Service</th>
+            <th className="py-2 text-right font-medium">Additional demand</th>
+            <th className="py-2 text-right font-medium">Unit cost</th>
+            <th className="py-2 text-right font-medium">Amount</th>
+            <th className="py-2 text-right font-medium">VAT</th>
+            <th className="py-2 text-right font-medium">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((s) => (
+            <tr key={s.name} className="border-b border-navy/5">
+              <td className="py-1.5 pr-2">
+                {s.name}
+                <span className="ml-1.5 text-[10px] text-navy/40">{s.unit}</span>
+              </td>
+              <td className="py-1.5 text-right tabular-nums">
+                {s.additionalDemand.toLocaleString("en-ZA", { maximumFractionDigits: 2 })}
+              </td>
+              <td className="py-1.5 text-right tabular-nums text-navy/60">{rand(s.unitCost)}</td>
+              <td className="py-1.5 text-right tabular-nums">{rand(s.amount)}</td>
+              <td className="py-1.5 text-right tabular-nums text-navy/60">{rand(s.vat)}</td>
+              <td className="py-1.5 text-right tabular-nums">{rand(s.total)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function DcReport({ result }: { result: DcSummary }) {
   return (
     <div className="mt-5 border-t border-navy/10 pt-5">
@@ -398,6 +444,8 @@ function DcReport({ result }: { result: DcSummary }) {
           </tr>
         </tfoot>
       </table>
+
+      <ServiceTable services={result.services} />
 
       {result.pt2Saving !== undefined && result.pt2Saving > 0 && (
         <p className="mt-3 rounded bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
